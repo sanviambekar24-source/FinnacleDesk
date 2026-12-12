@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1: The AI system Model was divided was into parts having employee, chart page, Model, MUP, AI tools, IDE, Agent, etc. Having multiple prevents the model from single tangled code.
 2.
 3.
-4.
-5.
+4. Module 1: The requests are rejected or cut off. The process does not move further it has to either wait, switch model or show an error.
+5. Module 1: Data going model is the users metadata what questions should go depends on the model.
 6.
-7.
-8.
+7. Module 1: Each answer costs tokens and the time required for it depends the AI Model service  
+8. Module 1: Built the finnacleDesk where we can ask anything static to the agent and it will answer. Initially it wasnt answering at all then we prepared a generation plan checklist and execution plan to move ahead.

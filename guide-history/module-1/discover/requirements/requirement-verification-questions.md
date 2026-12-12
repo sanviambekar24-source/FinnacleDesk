@@ -10,7 +10,7 @@ If Gemini returns a response object but with empty text or missing usage_metadat
 
 **Recommended: B** - The tests expect us to read what Gemini sends. If Gemini sends a response with empty text, that's a valid answer (even if unhelpful). Missing metadata is unexpected but shouldn't block the user.
 
-[Answer]:
+[Answer]:B
 
 ---
 
@@ -24,7 +24,7 @@ Should we retry on all exceptions, or only specific ones (like network errors, 5
 
 **Recommended: A** - The test uses a generic RuntimeError. For reliability, we should retry any failure during the call itself, not try to parse error types.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -38,7 +38,7 @@ If the response object exists but response.text is None or empty string, what sh
 
 **Recommended: A** - The handler expects a string. An empty string is clean and the handler can decide how to present it.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -51,7 +51,7 @@ Should the "duration" field include the time spent on failed attempts, or only t
 
 **Recommended: A** - The user cares about total latency. If retries took 5 seconds, that's the real cost to the employee waiting.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -65,7 +65,7 @@ When all 3 attempts fail, what should the GeminiAPIError message say?
 
 **Recommended: A** - The handler converts this to a friendly message, so we just need something clear for logs. Including exception details could leak internal info to the user.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -79,7 +79,7 @@ Should call_gemini() log each retry attempt, or stay silent and let tenacity han
 
 **Recommended: B** - The function already has a logger configured, but adding retry logs creates noise. The handler logs the successful result, and test output will be cleaner without intermediate attempt messages.
 
-[Answer]:
+[Answer]:B
 
 ---
 

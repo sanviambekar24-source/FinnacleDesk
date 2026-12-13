@@ -36,19 +36,23 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1: The AI system Model was divided was into parts having employee, chart page, Model, MUP, AI tools, IDE, Agent, etc. Having multiple prevents the model from single tangled code.
+   Module 3a: The AI System model mainly uses the architecture of MCP server process. It is mainly used to separate the tool and start a new condition every request. 
 
 2. Module 2: We can come to know this by the score clamping and the rulebase matching that the answers are right. 
 
-3.
+3. Module 3a: The Agent is not allowed to see or search for another persons claims. It can be enforced by using authentication process and trying not to reveal the askerid.
 
 4. Module 1: The requests are rejected or cut off. The process does not move further it has to either wait, switch model or show an error.
 
 5. Module 1: Data going model is the users metadata what questions should go depends on the model.
+   Module 3a: The data going into the model is the tool inputs and the user claims. All these inputs are read frm the csv or any other file given by the user itself.
 
 6. Module 2: The System rely entirely on the RAG method and the top k similarity and score clamping so know the closest value possible for a rulebase matching.
 
 7. Module 1: Each answer costs tokens and the time required for it depends the AI Model service
-   Module 2: Answers cost token and time taken in seconds. 
+   Module 2: Answers cost token and time taken in seconds. Output is 8 times costlier than the input. 
+   Module 3a: The answers doe not anything here as no api calls or embedding or token was done. 
 
 8. Module 1: Built the finnacleDesk where we can ask anything static to   the agent and it will answer. Initially it wasnt answering at all then we prepared a generation plan checklist and execution plan to move ahead.
    Module 2: Built finnacleDesk but this time used RAG pipeline and got the answer to the question like "what is my meal time". This can be answered as the answer to such questions were based on the handbook. For the coding i have used the monkey patching and had split the files using the chunking method. 
+   Module 3a: Built a tool in the finnacleDesk that is secure enough to not reveal any of the claims or transactions to any one other than the user itself. I t displays the claims as the newest claim is shown first. Tool retuens the result as a JSON file. 

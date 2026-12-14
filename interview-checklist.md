@@ -38,8 +38,10 @@ For each question, write two or three sentences in your own words, with one real
 1. Module 1: The AI system Model was divided was into parts having employee, chart page, Model, MUP, AI tools, IDE, Agent, etc. Having multiple prevents the model from single tangled code.
    Module 3a: The AI System model mainly uses the architecture of MCP server process. It is mainly used to separate the tool and start a new condition every request. 
    Module 3b:The AI System mainly uses 3 archietectural parts which are model_step, tool_step and route_after_model along with a guard. it decides what tools to call or run and the results. The guard blocks before any api calls. 
+   Module 6: The AI System model has a seperate desk pieces like handler for messages, agent for gemini, gaurd for blocking unauthorized requests, etc. Having these separate desks is to test it on its own. 
 
 2. Module 2: We can come to know this by the score clamping and the rulebase matching that the answers are right. 
+   Module 6: We come to know this by testing for 14 cases and check what is desk actually doing. We refuse another employees data and send the fishy ones to the manager.
 
 3. Module 3a: The Agent is not allowed to see or search for another persons claims. It can be enforced by using authentication process and trying not to reveal the askerid.
    Module 3b: The Agent is not allowed to loop more than 4 api calls which is the max limit. After 4th call it cuts the model off even when asked for anything.
@@ -60,7 +62,8 @@ For each question, write two or three sentences in your own words, with one real
    Module 2: Answers cost token and time taken in seconds. Output is 8 times costlier than the input. 
    Module 3a: The answers does not cost anything here as no api calls or embedding or token was done. 
    Module 3b: Answers cost API calls and time in seconds. Each answer costs minimum of 2 and maximum of 4 API calls. 
-   Module 4: The answers cost only time in seconds. The claim flow costs gemini api calls. 
+   Module 4: The answers cost only time in seconds. The claim flow costs gemini api calls.
+   Module 6: The answers does not cost anything but response time in seconds right now as gemini is free.
 
 8. Module 1: Built the finnacleDesk where we can ask anything static to   the agent and it will answer. Initially it wasnt answering at all then we prepared a generation plan checklist and execution plan to move ahead.
    Module 2: Built finnacleDesk but this time used RAG pipeline and got the answer to the question like "what is my meal time". This can be answered as the answer to such questions were based on the handbook. For the coding i have used the monkey patching and had split the files using the chunking method. 
@@ -68,3 +71,4 @@ For each question, write two or three sentences in your own words, with one real
    Module 3b: Built the guard and agent py files to check the status of my last claim. Followed a workflow of requirement questions, wrote requirements, execution plan, code generation plan, then coded all 8 steps in one go, ticking checkboxes.
    Module 4: Built the function which implements rules and approve ot refuse the claims based on the facts. The rules defined were meal limit, 30 day deadline and duplicates detection. 
    Module 5: Built the functions in links python file which creates the HMAC-SHA256 signs, build tokens and validates them and follows the clicks for approval or rejection on the first click. 
+   Module 6: Built two eval cases to scenarios.yaml one for a normal receipt that gets auto-approved, and one for a receipt with hidden instructions that goes to the manager. Ran the 14 test cases to reflect it on github. 
